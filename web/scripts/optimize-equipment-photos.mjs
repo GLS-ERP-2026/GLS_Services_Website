@@ -67,7 +67,7 @@ function safeName(fileName) {
 }
 
 /**
- * True when a photo's EXIF block holds GPS data (tag 0x8825 in IFD0). The web
+ * True when a photo's EXIF block holds a GPS position (GPS block: tag 0x8825 in IFD0). The web
  * copies never carry EXIF, but the originals are committed to a public repo.
  */
 function hasGps(exif) {
@@ -77,7 +77,13 @@ function hasGps(exif) {
   const u32 = (o) => (le ? exif.readUInt32LE(o) : exif.readUInt32BE(o));
   try {
     const ifd = 6 + u32(10);
-    for (let i = 0; i < u16(ifd); i++) if (u16(ifd + 2 + i * 12) === 0x8825) return true;
+    for (let i = 0; i < u16(ifd); i++) {
+      const entry = ifd + 2 + i * 12;
+      if (u16(entry) !== 0x8825) continue;
+      // Many cameras write an empty GPS block; only a latitude (tag 2) is a location.
+      const gps = 6 + u32(entry + 8);
+      for (let j = 0; j < u16(gps); j++) if (u16(gps + 2 + j * 12) === 2) return true;
+    }
   } catch {
     // Malformed EXIF: nothing readable to leak.
   }
