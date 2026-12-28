@@ -25,10 +25,11 @@ const LINGER_MS = 150;
 const PER_ROW = 3;
 /**
  * Neighbouring cards change slides SLIDE_STAGGER_MS apart, in a cycle of
- * SLIDE_STAGGER_STEPS, so no two adjacent cards change at once.
+ * SLIDE_STAGGER_STEPS, so a row changes in a quick ripple. Kept short, so every
+ * photo still shows for about five seconds, the first one included.
  */
-const SLIDE_STAGGER_MS = 1100;
-const SLIDE_STAGGER_STEPS = 4;
+const SLIDE_STAGGER_MS = 300;
+const SLIDE_STAGGER_STEPS = 3;
 
 function canHover() {
   return typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
@@ -78,11 +79,8 @@ export function EquipmentTabs() {
   }
 
   const items = equipment.filter((item) => item.category === active);
-  // Items with no photo yet follow as compact text cards, not empty panels.
-  const withPhotos = items.filter((item) => item.photos.length > 0);
-  const withoutPhotos = items.filter((item) => item.photos.length === 0);
   const rows: EquipmentWithPhotos[][] = [];
-  for (let i = 0; i < withPhotos.length; i += PER_ROW) rows.push(withPhotos.slice(i, i + PER_ROW));
+  for (let i = 0; i < items.length; i += PER_ROW) rows.push(items.slice(i, i + PER_ROW));
 
   return (
     <div className="equip-tabs">
@@ -117,20 +115,11 @@ export function EquipmentTabs() {
         id={`equip-panel-${active}`}
         aria-labelledby={`equip-tab-${active}`}
       >
-        {rows.length > 0 && (
-          <div className="equip-grid">
-            {rows.map((row, r) => (
-              <EquipmentRow key={row[0].slug} items={row} firstIndex={r * PER_ROW} />
-            ))}
-          </div>
-        )}
-        {withoutPhotos.length > 0 && (
-          <div className="equip-compact">
-            {withoutPhotos.map((item) => (
-              <CompactCard key={item.slug} item={item} />
-            ))}
-          </div>
-        )}
+        <div className="equip-grid">
+          {rows.map((row, r) => (
+            <EquipmentRow key={row[0].slug} items={row} firstIndex={r * PER_ROW} />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -139,25 +128,6 @@ export function EquipmentTabs() {
 /** Opens the contact form with this item already filled in. */
 function enquiryHref(item: EquipmentWithPhotos) {
   return asset(`/contact.html?equipment=${encodeURIComponent(item.name)}`);
-}
-
-function CompactCard({ item }: { item: EquipmentWithPhotos }) {
-  return (
-    <article className="equip-compact-card">
-      <h3>{item.name}</h3>
-      {item.description && <p>{item.description}</p>}
-      {item.scopes.length > 0 && (
-        <ul className="equip-tags">
-          {item.scopes.map((scope) => (
-            <li key={scope}>{scope}</li>
-          ))}
-        </ul>
-      )}
-      <a href={enquiryHref(item)} className="service-card-link" aria-label={`Enquire about ${item.name}`}>
-        Enquire Now <span className="arrow">&rarr;</span>
-      </a>
-    </article>
-  );
 }
 
 function EquipmentRow({ items, firstIndex }: { items: EquipmentWithPhotos[]; firstIndex: number }) {
@@ -245,6 +215,7 @@ function EquipmentRow({ items, firstIndex }: { items: EquipmentWithPhotos[]; fir
             <div className="equip-media">
               <EquipmentSlideshow
                 photos={item.photos}
+                category={item.category}
                 name={item.name}
                 isOpen={isActive}
                 startDelayMs={((firstIndex + i) % SLIDE_STAGGER_STEPS) * SLIDE_STAGGER_MS}

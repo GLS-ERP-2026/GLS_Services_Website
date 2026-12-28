@@ -10,7 +10,9 @@ content-source/equipment/<tab>/<equipment>/
 
 Then rebuild and publish as described in the root README (`cd web && npm run build`, and so on). The build step shrinks each photo to web size and writes it to `web/public/assets/images/equipment/`. **Don't edit that output folder by hand**, because it's regenerated from these originals. Deleting or replacing a photo here updates the site on the next build.
 
-A card with no photos shows a plain placeholder panel. A card with one photo shows it without a slideshow.
+Each photo shows for 5 seconds. A card with one photo shows it without a slideshow, and a card with no photos shows an icon panel.
+
+**Before publishing:** this repository is public, originals included. Don't add photos showing client names, logos, rig names or people who haven't agreed to it. Phone photos can also contain the GPS location; the build prints a warning when one does, and the location must be removed before committing.
 
 **Photo tips**
 - Landscape photos work best. The open card shows a wide, roughly 3:2 crop.

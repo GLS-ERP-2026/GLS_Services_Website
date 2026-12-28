@@ -64,5 +64,10 @@ export const certificationBadges: CertificationBadge[] = [
 ];
 
 export const additionalAccreditation = [
-  { name: 'CT Certified', badge: '/assets/images/certifications/ct-certified.png' },
+  {
+    name: 'TRACE Certified',
+    description:
+      'TRACE certification is an anti-bribery due diligence review of a company. It reflects our commitment to transparent financial information and ethical business.',
+    badge: '/assets/images/certifications/ct-certified.png',
+  },
 ];

@@ -102,6 +102,14 @@ export function GearIcon() {
   );
 }
 
+export function BoltIcon() {
+  return (
+    <svg className="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z" />
+    </svg>
+  );
+}
+
 export function PinIcon() {
   return (
     <svg className="svg-ico" viewBox="0 0 24 24" aria-hidden="true">

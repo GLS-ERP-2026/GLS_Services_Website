@@ -1,7 +1,6 @@
 export interface ServiceSummary {
   slug: 'drilling-equipment-mro' | 'jacking-skidding' | 'cranes' | 'used-equipment-supply';
   title: string;
-  blurb: string;
   homeBlurb: string;
   /**
    * What falls under this service, revealed when its home page card is opened.
@@ -20,8 +19,6 @@ export const services: ServiceSummary[] = [
     items: ['Drawworks', 'Mud Pumps', 'Top Drives', 'Rig Floor Equipment'],
     homeBlurb:
       'Inspection, repair & overhaul for drawworks, mud pumps, top drives, crown & travelling blocks, rotary tables and more.',
-    blurb:
-      'Inspection, repair & overhaul for drawworks, mud pumps, top drives, crown & travelling blocks, rotary tables, iron roughnecks and casing stabbing boards.',
     image: '/assets/images/services/drawworks.jpg',
     href: '/services/drilling-equipment-mro.html',
   },
@@ -31,8 +28,6 @@ export const services: ServiceSummary[] = [
     items: ['Jacking System', 'Skidding System'],
     homeBlurb:
       'Inspection, repair and complete overhaul of jacking systems, plus electrical rack & pinion and hydraulic skidding systems.',
-    blurb:
-      "Inspection, repair and complete overhaul of jacking systems — with 200+ rigs of experience — plus electrical rack & pinion and hydraulic skidding systems.",
     image: '/assets/images/services/jacking-gear.jpg',
     href: '/services/jacking-skidding.html',
   },
@@ -41,8 +36,6 @@ export const services: ServiceSummary[] = [
     title: 'Cranes',
     items: ['Inspection', 'Repair & Overhaul'],
     homeBlurb: 'Annual and five-year special survey inspections, plus repair & overhaul for electrical and diesel-hydraulic cranes.',
-    blurb:
-      'Annual inspections, five-year special survey inspections, and repair & overhaul for electrical and diesel-hydraulic cranes with API-approved technicians.',
     image: '/assets/images/services/crane.jpg',
     href: '/services/cranes.html',
   },
@@ -51,7 +44,6 @@ export const services: ServiceSummary[] = [
     title: 'Used Equipment Supply',
     items: ['Marine Machinery', 'Spare Parts', 'Global Network', 'Quality Assessed'],
     homeBlurb: 'Reusable, reconditioned marine machinery and spare parts sourced through a global network of ship-breaking yards.',
-    blurb: "Reusable, reconditioned marine machinery and spare parts sourced through GLS's global network of ship-breaking yards.",
     image: '/assets/images/services/used-equipment.jpg',
     href: '/services/used-equipment-supply.html',
   },

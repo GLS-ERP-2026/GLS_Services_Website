@@ -56,8 +56,8 @@ export function Home() {
           <Reveal className="about-media">
             <img src={asset('/assets/images/about/who-we-are.jpg')} alt="GLS Services offshore drilling platform" />
             <div className="about-badge">
-              <strong>3000+</strong>
-              <span>Projects Completed</span>
+              <strong>20+</strong>
+              <span>Years of Experience</span>
             </div>
           </Reveal>
           <Reveal>

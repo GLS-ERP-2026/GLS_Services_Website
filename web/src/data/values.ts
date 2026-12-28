@@ -32,7 +32,7 @@ export const whyGls: Differentiator[] = [
   {
     title: 'Experienced Technical Team',
     description:
-      'Experienced in maintaining, servicing and overhauling oilfield drilling equipment. Our technicians hold BOSIET, First Aid, Fire Safety and Electrical Equipment Handling certifications.',
+      '20+ years of experience in maintaining, servicing and overhauling oilfield drilling equipment. Our technicians hold BOSIET, First Aid, Fire Safety and Electrical Equipment Handling certifications.',
     icon: 'gear',
   },
   {

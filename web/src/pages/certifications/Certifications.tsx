@@ -50,7 +50,8 @@ export function Certifications() {
             {additionalAccreditation.map((item) => (
               <div className="cert-item" key={item.name}>
                 <img src={asset(item.badge)} alt={item.name} />
-                <span>{item.name}</span>
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
               </div>
             ))}
           </Reveal>

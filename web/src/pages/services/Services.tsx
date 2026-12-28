@@ -3,10 +3,8 @@ import { Layout } from '../../components/layout/Layout';
 import { PageBanner } from '../../components/layout/PageBanner';
 import { EquipmentTabs } from '../../components/ui/EquipmentTabs';
 import { Reveal } from '../../components/ui/Reveal';
-import { ServiceCard } from '../../components/ui/ServiceCard';
 import { ValueCard } from '../../components/ui/ValueCard';
 import { equipmentCategories } from '../../data/equipment';
-import { services } from '../../data/services';
 import { asset } from '../../lib/paths';
 
 const whyGls = [
@@ -98,29 +96,13 @@ export function Services() {
       </section>
 
       <section className="section services-equipment" ref={equipmentRef}>
-        {/* The equipment grid runs wider than the rest of the page, so its
-            cards fill the page width; the service cards below keep the
-            standard container. */}
+        {/* Wider than the rest of the page, so the cards fill the page width. */}
         <div className="container container-wide">
           <Reveal className="section-head center">
             <span className="eyebrow">Equipment &amp; Scope</span>
             <h2 className="section-title">Equipment We Work On</h2>
           </Reveal>
           <EquipmentTabs />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head center">
-            <span className="eyebrow">Explore</span>
-            <h2 className="section-title">Services in Detail</h2>
-          </Reveal>
-          <div className="grid-4">
-            {services.map((service) => (
-              <ServiceCard key={service.slug} service={service} description={service.blurb} />
-            ))}
-          </div>
         </div>
       </section>
 

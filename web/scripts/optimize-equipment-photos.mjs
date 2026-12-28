@@ -66,6 +66,24 @@ function safeName(fileName) {
   );
 }
 
+/**
+ * True when a photo's EXIF block holds GPS data (tag 0x8825 in IFD0). The web
+ * copies never carry EXIF, but the originals are committed to a public repo.
+ */
+function hasGps(exif) {
+  if (!exif || exif.length < 16) return false;
+  const le = exif.toString('latin1', 6, 8) === 'II';
+  const u16 = (o) => (le ? exif.readUInt16LE(o) : exif.readUInt16BE(o));
+  const u32 = (o) => (le ? exif.readUInt32LE(o) : exif.readUInt32BE(o));
+  try {
+    const ifd = 6 + u32(10);
+    for (let i = 0; i < u16(ifd); i++) if (u16(ifd + 2 + i * 12) === 0x8825) return true;
+  } catch {
+    // Malformed EXIF: nothing readable to leak.
+  }
+  return false;
+}
+
 async function walkFiles(dir) {
   if (!existsSync(dir)) return [];
   const out = [];
@@ -106,6 +124,12 @@ async function main() {
           const hash = createHash('sha1').update(SETTINGS_VERSION).update(buffer).digest('hex').slice(0, 8);
           // rotate() applies the camera's EXIF orientation before measuring.
           const meta = await sharp(buffer).rotate().metadata();
+          if (hasGps(meta.exif)) {
+            console.warn(
+              `[equipment photos] WARNING: ${relative(WEB_ROOT, sourcePath)} contains GPS location data. ` +
+                'Remove it before committing: the originals are public on GitHub.',
+            );
+          }
           const upright = (meta.orientation ?? 1) >= 5;
           const srcWidth = upright ? meta.height : meta.width;
           const srcHeight = upright ? meta.width : meta.height;

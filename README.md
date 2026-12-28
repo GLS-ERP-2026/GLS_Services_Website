@@ -56,15 +56,9 @@ Two service images are general rig photos standing in for real job photos, so re
 - `web/public/assets/images/services/skidding.jpg` — Skidding System
 - `web/public/assets/images/services/crane-repair.jpg` — Cranes "Repair & Overhaul"
 
-Equipment with no photo shows as a compact text card on the Services page, and moves into the photo grid once a photo is added.
+Equipment with no photo shows an icon panel on its card until a photo is added to its folder.
 
 A few uploaded photos aren't used anywhere yet and are sitting in `content-source/photos/` in reserve: `BOP.jpeg`, `Deadline Anchor.jpg`, `DLA2.png`, plus several extra oil-rig/background shots not assigned to a page (there were more good rig photos than page slots).
-
-## Known gaps / next steps
-
-- **Forms aren't connected yet.** The Contact and Careers forms are fully built (including CV upload on Careers) but only validate on the front end — submitting shows an inline message pointing people to email/phone instead of actually sending anything. When ready, wire them to a service like Formspree, or a small backend, via `web/src/hooks/useFormStub.ts`.
-- **Privacy Policy is a generic draft** (`web/src/pages/privacy-policy/PrivacyPolicy.tsx`) — not reviewed by legal, and not copied from the original site. Replace before launch.
-- **GitHub Pages isn't enabled yet** — the repo is connected and pushed, but Pages needs to be turned on in the repo's Settings → Pages (source: `main` branch, `/` root) to actually get a live URL.
 
 ## Forms
 
