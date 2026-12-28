@@ -25,6 +25,8 @@ export interface Equipment {
   slug: string;
   name: string;
   scopes: string[];
+  /** Makes and models GLS has worked on, shown as pills in the open card. No client or rig names. */
+  models?: string[];
   /** What the equipment does. Left out where GLS has yet to confirm the scope. */
   description?: string;
 }

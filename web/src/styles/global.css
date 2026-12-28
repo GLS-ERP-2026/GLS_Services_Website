@@ -604,7 +604,6 @@ button { font-family: inherit; }
   color: var(--ink-700);
 }
 .service-exp-items .svg-ico { width: 15px; height: 15px; flex: none; margin-top: 4px; color: var(--accent-600); }
-.service-exp-detail .service-card-link { margin-top: 18px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .service-exp-summary,
@@ -807,6 +806,28 @@ button { font-family: inherit; }
 }
 .equip-card h3 { font-size: 1.2rem; margin: 0; }
 
+/* Models worked on, between the name and the scopes of an open card. */
+.equip-models { padding-top: 14px; }
+.equip-models-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-800);
+}
+.equip-models ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.equip-models li {
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-400);
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
 /* The light rule between the name and the scopes is the list's top border. */
 .equip-scopes {
   display: grid;
@@ -936,6 +957,7 @@ button { font-family: inherit; }
   padding: 36px 30px;
   text-align: left;
 }
+.cert-link { display: inline-block; margin-top: 14px; }
 .value-card.on-dark { background: var(--panel-light); border-color: var(--border); }
 .value-card.on-dark h3 { color: var(--stone-900); }
 .value-card.on-dark p { color: var(--ink-500); }

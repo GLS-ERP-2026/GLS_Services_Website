@@ -196,6 +196,16 @@ function EquipmentRow({ items, firstIndex }: { items: EquipmentWithPhotos[]; fir
             ))}
           </ul>
         );
+        const modelList = item.models && item.models.length > 0 && (
+          <div className="equip-models">
+            <span className="equip-models-label">Models we have worked on</span>
+            <ul>
+              {item.models.map((model) => (
+                <li key={model}>{model}</li>
+              ))}
+            </ul>
+          </div>
+        );
         const enquire = (focusable: boolean) => (
           <a href={enquiryHref(item)} className="service-card-link" tabIndex={focusable ? 0 : -1}>
             Enquire Now <span className="arrow">&rarr;</span>
@@ -234,6 +244,11 @@ function EquipmentRow({ items, firstIndex }: { items: EquipmentWithPhotos[]; fir
               >
                 <h3>{item.name}</h3>
               </button>
+              {modelList && (
+                <div className="equip-more" aria-hidden={!isActive}>
+                  <div className="equip-clip">{modelList}</div>
+                </div>
+              )}
               {hasScopes && scopeList}
               <div className="equip-more" aria-hidden={!isActive}>
                 <div className="equip-clip">
@@ -245,12 +260,11 @@ function EquipmentRow({ items, firstIndex }: { items: EquipmentWithPhotos[]; fir
 
             {/* Desktop only: the open card's right-hand column. The name and
                 scopes repeat the summary's, so they're hidden from screen
-                readers; only the description is new. */}
+                readers; only the models and description are new. */}
             <div className="equip-detail" aria-hidden={!isActive}>
-              <div aria-hidden="true">
-                <h3>{item.name}</h3>
-                {hasScopes && scopeList}
-              </div>
+              <h3 aria-hidden="true">{item.name}</h3>
+              {modelList}
+              {hasScopes && <div aria-hidden="true">{scopeList}</div>}
               {item.description && <p>{item.description}</p>}
               {enquire(isActive && isSideBySide())}
             </div>

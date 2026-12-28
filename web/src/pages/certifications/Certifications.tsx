@@ -6,6 +6,22 @@ import { CertificationRow } from '../../components/ui/CertificationRow';
 import { certificationBadges, additionalAccreditation } from '../../data/certifications';
 import { asset } from '../../lib/paths';
 
+/** Opens the PDF in a new tab. Nothing is shown until the PDF has been added. */
+function CertificateLink({ pdf, name }: { pdf?: string; name: string }) {
+  if (!pdf) return null;
+  return (
+    <a
+      href={pdf}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="service-card-link cert-link"
+      aria-label={`View ${name} certificate (PDF, opens in a new tab)`}
+    >
+      View Certificate <span className="arrow">&rarr;</span>
+    </a>
+  );
+}
+
 export function Certifications() {
   return (
     <Layout>
@@ -33,7 +49,9 @@ export function Certifications() {
 
           <div className="grid-4" style={{ marginTop: 56 }}>
             {certificationBadges.map((cert) => (
-              <ValueCard key={cert.name} title={cert.fullName} description={cert.description} icon={cert.icon} centered />
+              <ValueCard key={cert.name} title={cert.fullName} description={cert.description} icon={cert.icon} centered>
+                <CertificateLink pdf={cert.pdf} name={cert.fullName} />
+              </ValueCard>
             ))}
           </div>
         </div>
@@ -52,6 +70,7 @@ export function Certifications() {
                 <img src={asset(item.badge)} alt={item.name} />
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
+                <CertificateLink pdf={item.pdf} name={item.name} />
               </div>
             ))}
           </Reveal>

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Reveal } from './Reveal';
 import { iconMap } from './icons';
 
@@ -7,9 +8,10 @@ interface ValueCardProps {
   icon: keyof typeof iconMap;
   onDark?: boolean;
   centered?: boolean;
+  children?: ReactNode;
 }
 
-export function ValueCard({ title, description, icon, onDark, centered }: ValueCardProps) {
+export function ValueCard({ title, description, icon, onDark, centered, children }: ValueCardProps) {
   const Icon = iconMap[icon];
   return (
     <Reveal className={['value-card', onDark ? 'on-dark' : '', centered ? 'text-center' : ''].filter(Boolean).join(' ')}>
@@ -18,6 +20,7 @@ export function ValueCard({ title, description, icon, onDark, centered }: ValueC
       </div>
       <h3>{title}</h3>
       <p>{description}</p>
+      {children}
     </Reveal>
   );
 }

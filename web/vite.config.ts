@@ -23,9 +23,19 @@ const PAGES = {
   privacyPolicy: 'privacy-policy.html',
 };
 
+/** Still built, but no longer linked from the site, so left out of the sitemap. */
+const UNLISTED = [
+  PAGES.servicesCranes,
+  PAGES.servicesDrillingMro,
+  PAGES.servicesJackingSkidding,
+  PAGES.servicesUsedEquipment,
+];
+
 export default defineConfig({
   base: BASE,
-  plugins: [react(), seo({ siteUrl: ORIGIN + BASE, pages: Object.values(PAGES) })],
+  plugins: [react(), seo({ siteUrl: ORIGIN + BASE, pages: Object.values(PAGES), unlisted: UNLISTED })],
+  // Certificate PDFs are imported from ../content-source.
+  server: { fs: { allow: ['..'] } },
   build: {
     rollupOptions: {
       input: Object.fromEntries(Object.entries(PAGES).map(([name, file]) => [name, resolve(__dirname, file)])),

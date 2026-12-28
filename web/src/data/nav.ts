@@ -8,11 +8,11 @@ export const primaryNav: NavLink[] = [
   { label: 'About Us', href: '/about.html' },
 ];
 
+/** Footer "Services" column: each opens that tab on the Services page. */
 export const servicesNav: NavLink[] = [
-  { label: 'Drilling Equipment', href: '/services/drilling-equipment-mro.html' },
-  { label: 'Jacking & Skidding', href: '/services/jacking-skidding.html' },
-  { label: 'Cranes', href: '/services/cranes.html' },
-  { label: 'Used Equipment Supply', href: '/services/used-equipment-supply.html' },
+  { label: 'Mechanical', href: '/services.html#mechanical' },
+  { label: 'Electrical', href: '/services.html#electrical' },
+  { label: 'Offshore', href: '/services.html#offshore' },
 ];
 
 export const secondaryNav: NavLink[] = [

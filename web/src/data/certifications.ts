@@ -26,6 +26,18 @@ export interface CertificationBadge {
   description: string;
   icon: 'check' | 'leaf' | 'shield' | 'certificate';
   image?: { src: string; width: number; height: number };
+  /** Public URL of the certificate PDF, once it is in content-source/certificates/. */
+  pdf?: string;
+}
+
+const certificateFiles = import.meta.glob<string>('../../../content-source/certificates/*.pdf', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+function certificatePdf(name: string): string | undefined {
+  return certificateFiles[`../../../content-source/certificates/${name}.pdf`];
 }
 
 export const certificationBadges: CertificationBadge[] = [
@@ -36,6 +48,7 @@ export const certificationBadges: CertificationBadge[] = [
       'Quality Management System — consistent, customer-focused quality across every service we deliver.',
     icon: 'check',
     image: { src: '/assets/images/certifications/iso-9001.jpg', width: 792, height: 300 },
+    pdf: certificatePdf('iso-9001'),
   },
   {
     name: 'ISO 14001',
@@ -44,6 +57,7 @@ export const certificationBadges: CertificationBadge[] = [
       'Environmental Management System — responsible operations that minimize environmental impact.',
     icon: 'leaf',
     image: { src: '/assets/images/certifications/iso-14001.jpg', width: 792, height: 300 },
+    pdf: certificatePdf('iso-14001'),
   },
   {
     name: 'ISO 45001',
@@ -52,6 +66,7 @@ export const certificationBadges: CertificationBadge[] = [
       'Occupational Health & Safety Management — protecting our people on every job, every time.',
     icon: 'shield',
     image: { src: '/assets/images/certifications/iso-45001.jpg', width: 792, height: 300 },
+    pdf: certificatePdf('iso-45001'),
   },
   {
     name: 'API Q2',
@@ -60,6 +75,7 @@ export const certificationBadges: CertificationBadge[] = [
       'Quality management for service supply organizations in the petroleum and natural gas industry, covering service execution, personnel competency and contingency planning.',
     icon: 'certificate',
     image: { src: '/assets/images/certifications/api-q2.jpg', width: 133, height: 160 },
+    pdf: certificatePdf('api-q2'),
   },
 ];
 
@@ -69,5 +85,6 @@ export const additionalAccreditation = [
     description:
       'TRACE certification is an anti-bribery due diligence review of a company. It reflects our commitment to transparent financial information and ethical business.',
     badge: '/assets/images/certifications/ct-certified.png',
+    pdf: certificatePdf('trace'),
   },
 ];

@@ -56,6 +56,10 @@ Two service images are general rig photos standing in for real job photos, so re
 - `web/public/assets/images/services/skidding.jpg` — Skidding System
 - `web/public/assets/images/services/crane-repair.jpg` — Cranes "Repair & Overhaul"
 
+To show the models GLS has worked on in an open card, add `models: ['...']` to that item in the same file; the row is hidden while there are none.
+
+**Certificates:** put the PDFs in `content-source/certificates/` using the file names in its README, and a "View Certificate" button appears on the Certifications page.
+
 Equipment with no photo shows an icon panel on its card until a photo is added to its folder.
 
 A few uploaded photos aren't used anywhere yet and are sitting in `content-source/photos/` in reserve: `BOP.jpeg`, `Deadline Anchor.jpg`, `DLA2.png`, plus several extra oil-rig/background shots not assigned to a page (there were more good rig photos than page slots).

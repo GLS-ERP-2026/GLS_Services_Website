@@ -43,9 +43,15 @@ export function Services() {
   const equipmentRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (equipmentCategories.some((c) => `#${c.id}` === window.location.hash)) {
-      equipmentRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
-    }
+    const scrollToTabs = () => {
+      if (equipmentCategories.some((c) => `#${c.id}` === window.location.hash)) {
+        equipmentRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+    };
+    scrollToTabs();
+    // The footer's category links, when used on this page itself.
+    window.addEventListener('hashchange', scrollToTabs);
+    return () => window.removeEventListener('hashchange', scrollToTabs);
   }, []);
 
   return (
@@ -53,7 +59,7 @@ export function Services() {
       <PageBanner
         image="/assets/images/hero/banner-services.jpg"
         title="Our Services"
-        description="Maintenance, repair and overhaul for drilling contractors, from rig-floor equipment to crane inspection and used equipment sourcing."
+        description="Inspection, maintenance, repair and overhaul of mechanical and electrical drilling equipment, in our workshop and on your rig."
       />
 
       <section className="section services-intro-band">

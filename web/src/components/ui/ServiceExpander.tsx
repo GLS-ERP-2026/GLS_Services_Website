@@ -142,9 +142,6 @@ export function ServiceExpander({ services }: { services: ServiceSummary[] }) {
                             </li>
                           ))}
                         </ul>
-                        <a href={asset(service.href)} className="service-card-link" tabIndex={isActive ? 0 : -1}>
-                          Explore {service.title} <span className="arrow">&rarr;</span>
-                        </a>
                       </div>
                     </div>
                   </div>
