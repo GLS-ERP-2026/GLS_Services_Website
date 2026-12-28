@@ -37,7 +37,7 @@ export function Header({ variant = 'default' }: HeaderProps) {
     return currentPath === href;
   }
 
-  const servicesActive = currentPath === '/services.html' || currentPath.startsWith('/services/');
+  const servicesActive = currentPath === '/services.html';
 
   // While the mobile menu is open: hold the page still behind it, close on
   // Escape, and close if the window widens to the desktop menu.

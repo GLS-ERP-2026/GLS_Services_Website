@@ -8,7 +8,7 @@ import type { Plugin } from 'vite';
  * robots.txt is only read at a domain's root, so on github.io it has no effect;
  * it starts working once the site is on its own domain.
  */
-export function seo({ siteUrl, pages, unlisted }: { siteUrl: string; pages: string[]; unlisted: string[] }): Plugin {
+export function seo({ siteUrl, pages }: { siteUrl: string; pages: string[] }): Plugin {
   const urlOf = (page: string) => siteUrl + (page === 'index.html' ? '' : page);
 
   const organization = {
@@ -62,7 +62,7 @@ export function seo({ siteUrl, pages, unlisted }: { siteUrl: string; pages: stri
       return html.replace('</head>', `${tags.join('\n')}\n</head>`);
     },
     generateBundle() {
-      const urls = pages.filter((page) => !unlisted.includes(page)).map((page) => `  <url><loc>${urlOf(page)}</loc></url>`).join('\n');
+      const urls = pages.map((page) => `  <url><loc>${urlOf(page)}</loc></url>`).join('\n');
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

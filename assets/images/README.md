@@ -7,7 +7,7 @@ wired into that page and published.
 |-------------------|---------------------------------------|
 | `home/`           | Home                                  |
 | `about/`          | About Us                              |
-| `services/`       | Services and the four service pages   |
+| `services/`       | Services, and the Home service cards  |
 | `careers/`        | Careers                               |
 | `certifications/` | Certifications                        |
 | `contact/`        | Contact Us                            |

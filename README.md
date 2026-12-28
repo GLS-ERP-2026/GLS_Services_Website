@@ -31,7 +31,6 @@ GitHub Pages (source: `main` branch, `/` root) serves whatever is committed at t
 ```
 index.html, about.html, services.html, careers.html,
 certifications.html, contact.html, privacy-policy.html   -- built pages (generated, don't hand-edit)
-services/                                                  -- 4 built service detail pages (generated)
 assets/                                                     -- built JS/CSS bundles + images (generated)
 web/                                                        -- React + TypeScript source (edit here)
   src/pages/                                                 -- one folder per site page
@@ -52,13 +51,9 @@ Real GLS photos (logo, equipment, rig backgrounds) live in `content-source/photo
 
 **Services page equipment cards** (Mechanical / Electrical / Offshore tabs) work differently. Their photos are resized automatically, with no manual step. Drop full-quality originals into `content-source/equipment/<tab>/<equipment>/`, and the build (`npm run build`, or `npm run photos` on its own) writes the web-sized copies to `web/public/assets/images/equipment/`. See [`content-source/equipment/README.md`](content-source/equipment/README.md). The card text (names, scopes, descriptions) lives in `web/src/data/equipment.ts`.
 
-Two service images are general rig photos standing in for real job photos, so replace them when GLS has its own:
-- `web/public/assets/images/services/skidding.jpg` — Skidding System
-- `web/public/assets/images/services/crane-repair.jpg` — Cranes "Repair & Overhaul"
+To show the models GLS has worked on in an open card, add `models: ['Manufacturer Model', '...']` to that item in the same file; the row is hidden while there are none.
 
-To show the models GLS has worked on in an open card, add `models: ['...']` to that item in the same file; the row is hidden while there are none.
-
-**Certificates:** put the PDFs in `content-source/certificates/` using the file names in its README, and a "View Certificate" button appears on the Certifications page.
+**Certificates are private.** Never put the PDFs in this repository, because it is public. The Certifications page has "Request a Copy" links that open the contact form instead. `.gitignore` blocks PDFs as a safeguard.
 
 Equipment with no photo shows an icon panel on its card until a photo is added to its folder.
 

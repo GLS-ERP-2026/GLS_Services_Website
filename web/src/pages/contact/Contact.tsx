@@ -7,15 +7,21 @@ import { FactoryIcon, MailIcon, PhoneIcon, PinIcon } from '../../components/ui/i
 import { useMailForm } from '../../hooks/useMailForm';
 import { contactInfo } from '../../data/contact';
 
-/** Set by the "Enquire Now" links on the Services page. */
-function equipmentFromUrl() {
-  return new URLSearchParams(window.location.search).get('equipment')?.slice(0, 80) ?? '';
+/**
+ * Pre-filled by links elsewhere: `equipment` from "Enquire Now" on the Services
+ * page, `certificate` from "Request a Copy" on the Certifications page.
+ */
+function fromUrl(name: 'equipment' | 'certificate') {
+  return new URLSearchParams(window.location.search).get(name)?.slice(0, 80) ?? '';
 }
 
 export function Contact() {
+  const certificate = fromUrl('certificate');
   const { message, handleSubmit } = useMailForm((data) => {
     const about = String(data.get('equipment') || '').trim();
-    return `Website enquiry${about ? `: ${about}` : ''} (${String(data.get('name')).trim()})`;
+    const sender = String(data.get('name')).trim();
+    if (certificate && !about) return `Certificate request: ${certificate} (${sender})`;
+    return `Website enquiry${about ? `: ${about}` : ''} (${sender})`;
   });
 
   return (
@@ -88,7 +94,7 @@ export function Contact() {
                 </div>
                 <div className="form-group">
                   <label htmlFor="ct-equipment">Equipment / Service</label>
-                  <input type="text" id="ct-equipment" name="equipment" data-label="Equipment / Service" defaultValue={equipmentFromUrl()} />
+                  <input type="text" id="ct-equipment" name="equipment" data-label="Equipment / Service" defaultValue={fromUrl('equipment')} />
                 </div>
                 <div className="form-group">
                   <label htmlFor="ct-model">Make / Model</label>
@@ -112,6 +118,7 @@ export function Contact() {
                     data-label="Message"
                     maxLength={1000}
                     required
+                    defaultValue={certificate && `Please send me a copy of your ${certificate} certificate.`}
                     placeholder="Share your equipment details and service requirements with our team"
                   />
                 </div>

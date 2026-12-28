@@ -13,29 +13,15 @@ const PAGES = {
   home: 'index.html',
   about: 'about.html',
   services: 'services.html',
-  servicesCranes: 'services/cranes.html',
-  servicesDrillingMro: 'services/drilling-equipment-mro.html',
-  servicesJackingSkidding: 'services/jacking-skidding.html',
-  servicesUsedEquipment: 'services/used-equipment-supply.html',
   careers: 'careers.html',
   certifications: 'certifications.html',
   contact: 'contact.html',
   privacyPolicy: 'privacy-policy.html',
 };
 
-/** Still built, but no longer linked from the site, so left out of the sitemap. */
-const UNLISTED = [
-  PAGES.servicesCranes,
-  PAGES.servicesDrillingMro,
-  PAGES.servicesJackingSkidding,
-  PAGES.servicesUsedEquipment,
-];
-
 export default defineConfig({
   base: BASE,
-  plugins: [react(), seo({ siteUrl: ORIGIN + BASE, pages: Object.values(PAGES), unlisted: UNLISTED })],
-  // Certificate PDFs are imported from ../content-source.
-  server: { fs: { allow: ['..'] } },
+  plugins: [react(), seo({ siteUrl: ORIGIN + BASE, pages: Object.values(PAGES) })],
   build: {
     rollupOptions: {
       input: Object.fromEntries(Object.entries(PAGES).map(([name, file]) => [name, resolve(__dirname, file)])),

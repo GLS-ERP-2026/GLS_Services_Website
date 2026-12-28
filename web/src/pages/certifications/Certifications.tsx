@@ -6,18 +6,18 @@ import { CertificationRow } from '../../components/ui/CertificationRow';
 import { certificationBadges, additionalAccreditation } from '../../data/certifications';
 import { asset } from '../../lib/paths';
 
-/** Opens the PDF in a new tab. Nothing is shown until the PDF has been added. */
-function CertificateLink({ pdf, name }: { pdf?: string; name: string }) {
-  if (!pdf) return null;
+/**
+ * Certificates are private and never published: visitors ask for a copy through
+ * the contact form, which opens with the request already written.
+ */
+function RequestCopyLink({ name }: { name: string }) {
   return (
     <a
-      href={pdf}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={asset(`/contact.html?certificate=${encodeURIComponent(name)}`)}
       className="service-card-link cert-link"
-      aria-label={`View ${name} certificate (PDF, opens in a new tab)`}
+      aria-label={`Request a copy of our ${name} certificate`}
     >
-      View Certificate <span className="arrow">&rarr;</span>
+      Request a Copy <span className="arrow">&rarr;</span>
     </a>
   );
 }
@@ -50,7 +50,7 @@ export function Certifications() {
           <div className="grid-4" style={{ marginTop: 56 }}>
             {certificationBadges.map((cert) => (
               <ValueCard key={cert.name} title={cert.fullName} description={cert.description} icon={cert.icon} centered>
-                <CertificateLink pdf={cert.pdf} name={cert.fullName} />
+                <RequestCopyLink name={cert.fullName} />
               </ValueCard>
             ))}
           </div>
@@ -70,7 +70,7 @@ export function Certifications() {
                 <img src={asset(item.badge)} alt={item.name} />
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
-                <CertificateLink pdf={item.pdf} name={item.name} />
+                <RequestCopyLink name={item.name} />
               </div>
             ))}
           </Reveal>

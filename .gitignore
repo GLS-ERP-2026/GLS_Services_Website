@@ -9,3 +9,7 @@ node_modules/
 # part of the Vite build source (web/public/assets/) — not wired into any
 # page yet, so kept out of the repo until they are.
 assets/images/hero/Top Drive.jpeg
+
+# This repo is public. Certificates and other PDFs are private and sent on request.
+*.pdf
+content-source/certificates/
