@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gls-erp-2026.github.io/GLS_Services_Website/sitemap.xml

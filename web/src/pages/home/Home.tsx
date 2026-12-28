@@ -9,23 +9,16 @@ import { services } from '../../data/services';
 import { certificationBadges } from '../../data/certifications';
 import { homeCoreValues, whyGls } from '../../data/values';
 import { asset } from '../../lib/paths';
-import { useScrollThreshold } from '../../hooks/useScrollThreshold';
-
-const HERO_ACTIONS_REVEAL_THRESHOLD_PX = 4;
 
 export function Home() {
-  const showHeroActions = useScrollThreshold(HERO_ACTIONS_REVEAL_THRESHOLD_PX);
-
   return (
     <Layout headerVariant="home-hero">
       <section className="hero">
         <div className="hero-media">
           <HeroSlideshow />
         </div>
-        <div className="hero-badge-row">
-          <span className="hero-eyebrow">ISO 9001:2015 &middot; ISO 14001:2015 &middot; ISO 45001:2018</span>
-        </div>
         <div className="container hero-inner">
+          <span className="hero-eyebrow">API Q2 &middot; ISO 9001:2015 &middot; ISO 14001:2015 &middot; ISO 45001:2018</span>
           <h1 className="hero-title">
             A Comprehensive Solution for Your <em>Drilling Equipment</em> Requirements
           </h1>
@@ -33,15 +26,11 @@ export function Home() {
             GLS Services supports drilling contractors with inspection, maintenance, repair, overhaul, jacking &amp;
             skidding, crane services, and used equipment supply across multiple operating regions.
           </p>
-          <div className={`hero-actions${showHeroActions ? '' : ' is-concealed'}`}>
-            <a href={asset('/contact.html')} className="btn btn-primary" tabIndex={showHeroActions ? undefined : -1}>
+          <div className="hero-actions">
+            <a href={asset('/contact.html')} className="btn btn-primary">
               Request a Quote
             </a>
-            <a
-              href={asset('/services.html')}
-              className="btn btn-outline"
-              tabIndex={showHeroActions ? undefined : -1}
-            >
+            <a href={asset('/services.html')} className="btn btn-outline">
               Explore Services
             </a>
           </div>
@@ -67,8 +56,8 @@ export function Home() {
           <Reveal className="about-media">
             <img src={asset('/assets/images/about/who-we-are.jpg')} alt="GLS Services offshore drilling platform" />
             <div className="about-badge">
-              <strong>15+</strong>
-              <span>Years Combined Field Experience</span>
+              <strong>3000+</strong>
+              <span>Projects Completed</span>
             </div>
           </Reveal>
           <Reveal>
@@ -106,8 +95,8 @@ export function Home() {
             <span className="eyebrow">What We Do</span>
             <h2 className="section-title">Our Services</h2>
             <p className="section-sub">
-              A full suite of equipment MRO capabilities purpose-built for drilling contractors, from rig-floor
-              equipment to crane certification and used equipment sourcing.
+              Inspection, repair and overhaul for drilling contractors, from rig-floor equipment to crane inspection
+              and used equipment sourcing.
             </p>
           </Reveal>
           <ServiceExpander services={services} />

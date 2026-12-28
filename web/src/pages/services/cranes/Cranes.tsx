@@ -42,7 +42,7 @@ export function Cranes() {
 
           <Reveal className="subservice">
             <div className="subservice-media">
-              <img src={asset('/assets/images/services/service-cranes.svg')} alt="Crane repair and overhaul service" />
+              <img src={asset('/assets/images/services/crane-repair.jpg')} alt="Crane boom beside the legs of a jack-up rig" />
             </div>
             <div className="subservice-copy">
               <span className="eyebrow">Repair &amp; Overhaul</span>

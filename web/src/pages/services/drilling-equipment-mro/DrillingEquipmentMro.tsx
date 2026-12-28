@@ -25,7 +25,7 @@ export function DrillingEquipmentMro() {
         <div className="container">
           <Reveal className="subservice">
             <div className="subservice-media">
-              <img src={asset('/assets/images/services/drawworks.jpg')} alt="Drawworks MRO" />
+              <img src={asset('/assets/images/services/drawworks.jpg')} alt="Drawworks on a rig" />
             </div>
             <div className="subservice-copy">
               <span className="eyebrow">Drawworks</span>
@@ -76,7 +76,7 @@ export function DrillingEquipmentMro() {
 
           <Reveal className="subservice">
             <div className="subservice-media">
-              <img src={asset('/assets/images/services/top-drive.jpg')} alt="Top Drives MRO" />
+              <img src={asset('/assets/images/services/top-drive.jpg')} alt="Top drive in a derrick" />
             </div>
             <div className="subservice-copy">
               <span className="eyebrow">Top Drives</span>
@@ -140,7 +140,7 @@ export function DrillingEquipmentMro() {
         <div className="container">
           <Reveal className="cta-banner">
             <div>
-              <h2>Have Equipment That Needs MRO?</h2>
+              <h2>Have Equipment That Needs Attention?</h2>
               <p>Send us your equipment details and requirements &mdash; we'll get back to you within 24 hours.</p>
             </div>
             <a href={asset('/contact.html')} className="btn btn-primary">

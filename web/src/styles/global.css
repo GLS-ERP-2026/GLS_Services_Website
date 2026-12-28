@@ -57,9 +57,9 @@ button { font-family: inherit; }
   white-space: nowrap;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--accent-600); color: var(--white); box-shadow: var(--shadow-sm); }
-.btn-primary:hover { background: var(--accent-700); box-shadow: var(--shadow-md); }
-.btn-outline { background: transparent; border-color: var(--border-dark); color: var(--white); }
+.btn-primary { background: var(--accent-800); color: var(--white); box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background: var(--accent-900); box-shadow: var(--shadow-md); }
+.btn-outline { background: transparent; border-color: rgba(255, 255, 255, 0.7); color: var(--white); }
 .btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--white); }
 .btn-dark { background: var(--panel-light); color: var(--stone-900); }
 .btn-dark:hover { background: var(--panel-light-hover); }
@@ -151,7 +151,10 @@ button { font-family: inherit; }
   border-radius: var(--radius-sm);
   transition: background 0.15s ease;
 }
-.nav-link:hover, .nav-link.is-active { background: rgba(238, 146, 71, 0.16); color: var(--accent-600); }
+.nav-link:hover, .nav-link.is-active {
+  background: rgba(238, 146, 71, 0.16);
+  color: color-mix(in srgb, var(--accent-400) calc((1 - var(--scroll-t)) * 100%), var(--accent-800) calc(var(--scroll-t) * 100%));
+}
 
 .nav-cta { display: flex; align-items: center; gap: 10px; }
 /* Hidden while a quote button on the page itself is on screen (Header.tsx).
@@ -176,15 +179,12 @@ button { font-family: inherit; }
 }
 
 /* ---- Home hero header ----
-   On the home page the header starts fully transparent with only the logo
-   showing, in its normal top-left spot, so the slideshow reads
-   unobstructed. The dark ::before layer is disabled entirely for this
-   variant, so the background reduces transparency straight into its final
-   light color (::after tracks --scroll-t continuously, see
-   useHeaderScroll.ts) with no dark intermediate stage. Blur, border and the
-   nav links/buttons stay hidden until the visitor scrolls past the reveal
-   threshold (see useHeroHalfHeight.ts / Header.tsx), at which point they
-   fade in together. */
+   On the home page the header starts transparent, with the logo and menu
+   sitting directly on the slideshow. The dark ::before layer is disabled for
+   this variant, so the background goes straight into its final light color
+   (::after tracks --scroll-t continuously, see useHeaderScroll.ts) with no
+   dark intermediate stage. Blur and border appear once the visitor scrolls
+   past half the hero (see useHeroHalfHeight.ts / Header.tsx). */
 .site-header--home-hero::before {
   opacity: 0;
 }
@@ -192,18 +192,11 @@ button { font-family: inherit; }
   backdrop-filter: none;
   border-bottom-color: transparent;
 }
-.site-header--home-hero:not(.is-past-top) .nav-primary,
-.site-header--home-hero:not(.is-past-top) .nav-cta {
-  opacity: 0;
-  pointer-events: none;
-}
 @media (prefers-reduced-motion: no-preference) {
   .site-header--home-hero {
     transition: backdrop-filter 0.4s ease, border-color 0.4s ease;
   }
-  .site-header--home-hero::after,
-  .site-header--home-hero .nav-primary,
-  .site-header--home-hero .nav-cta {
+  .site-header--home-hero::after {
     transition: opacity 0.4s ease;
   }
 }
@@ -278,16 +271,12 @@ button { font-family: inherit; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(38, 50, 56, 0.55) 0%, rgba(38, 50, 56, 0.78) 100%);
-}
-
-/* Badge sits top-right, independent of the vertically-centered text block,
-   so it stays put regardless of how tall the headline is. */
-.hero-badge-row {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  z-index: 1;
+  /* Above the slides (z-index 1-2). Darkest behind the menu and the text on
+     the left, so both read on any photo; the right side stays clear. */
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(38, 50, 56, 0.6) 0%, rgba(38, 50, 56, 0) 24%),
+    linear-gradient(90deg, rgba(38, 50, 56, 0.72) 0%, rgba(38, 50, 56, 0.45) 50%, rgba(38, 50, 56, 0.05) 100%);
 }
 .hero-eyebrow {
   display: inline-flex;
@@ -304,6 +293,7 @@ button { font-family: inherit; }
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.35);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  margin-bottom: 24px;
 }
 
 .hero-inner { position: relative; z-index: 1; max-width: 1000px; margin-left: 0; margin-right: auto; }
@@ -322,10 +312,6 @@ button { font-family: inherit; }
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
 }
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero .hero-actions { transition: opacity 0.4s ease; }
-}
-.hero .hero-actions.is-concealed { opacity: 0; pointer-events: none; }
 
 /* ---- Page banner (interior pages) ---- */
 .page-banner {
@@ -339,7 +325,7 @@ button { font-family: inherit; }
 .page-banner-media::after { content: ''; position: absolute; inset: 0; background: rgba(46, 36, 30, 0.6); }
 .page-banner-inner { position: relative; z-index: 1; }
 .page-banner h1 { color: var(--white); font-size: clamp(2.2rem, 4.4vw, 3.2rem); margin: 0; }
-.page-banner p { color: var(--ink-300); max-width: 640px; margin-top: 14px; font-size: 1.05rem; }
+.page-banner p { color: rgba(255, 255, 255, 0.92); max-width: 640px; margin-top: 14px; font-size: 1.05rem; }
 
 /* ---- Sections ---- */
 .section { padding: 96px 0; }
@@ -357,10 +343,9 @@ button { font-family: inherit; }
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--accent-600);
+  color: var(--accent-800);
   margin-bottom: 14px;
 }
-.section-dark .eyebrow { color: var(--accent-600); }
 .section-title { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 14px; }
 .section-sub { font-size: 1.05rem; color: var(--ink-500); }
 .section-dark .section-sub { color: var(--ink-500); }
@@ -453,12 +438,12 @@ button { font-family: inherit; }
 .about-media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3; }
 .about-badge {
   position: absolute;
-  bottom: -24px;
-  right: -24px;
-  background: var(--accent-600);
+  bottom: 0;
+  right: 0;
+  background: var(--accent-800);
   color: var(--white);
   padding: 20px 26px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-md) 0 0 0;
   box-shadow: var(--shadow-md);
   text-align: center;
 }
@@ -552,7 +537,7 @@ button { font-family: inherit; }
 .service-card-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
 .service-card-body h3 { font-size: 1.35rem; margin-bottom: 10px; }
 .service-card-body p { color: var(--ink-500); font-size: 0.96rem; flex: 1; }
-.service-card-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 700; color: var(--accent-600); font-size: 0.92rem; letter-spacing: 0.3px; }
+.service-card-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 700; color: var(--accent-800); font-size: 0.92rem; letter-spacing: 0.3px; }
 .service-card-link .arrow { transition: transform 0.15s ease; }
 .service-card:hover .service-card-link .arrow { transform: translateX(4px); }
 
@@ -726,9 +711,8 @@ button { font-family: inherit; }
   }
 }
 
-/* ---- Services page: overview <-> equipment views ----
-   The two views swap in place under the banner (see Services.tsx). */
-.services-view { scroll-margin-top: var(--header-h); }
+/* ---- Services page ---- */
+.services-equipment { scroll-margin-top: var(--header-h); }
 .services-intro { max-width: 820px; margin-bottom: 0; }
 /* Full-width band with a faded photo behind the overview intro. The photo sits
    on the page background at reduced opacity, so it reads as a light wash and
@@ -739,29 +723,6 @@ button { font-family: inherit; }
 /* The capability cards aren't links, so they don't lift on hover like the
    service cards they borrow their look from. */
 .capability-card:hover { transform: none; }
-.services-next { display: flex; justify-content: center; margin-top: 56px; }
-.services-next .btn,
-.services-back { gap: 10px; }
-.services-next .arrow { transition: transform 0.15s ease; }
-.services-next .btn:hover .arrow { transform: translateX(4px); }
-.services-back {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 32px;
-  padding: 0;
-  border: none;
-  background: none;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  color: var(--accent-600);
-  cursor: pointer;
-}
-.services-back .arrow { transition: transform 0.15s ease; }
-.services-back:hover .arrow { transform: translateX(-4px); }
-@media (prefers-reduced-motion: no-preference) {
-  .services-view { animation: equip-grid-in 0.5s ease both; }
-}
 
 /* ---- Equipment tabs (Services page) ----
    Mobile-first like the service expander above: below 1081px the cards sit in
@@ -790,8 +751,8 @@ button { font-family: inherit; }
   cursor: pointer;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
-.equip-tab:hover { color: var(--accent-600); }
-.equip-tab.is-active { background: var(--accent-600); color: var(--white); }
+.equip-tab:hover { color: var(--accent-800); }
+.equip-tab.is-active { background: var(--accent-800); color: var(--white); }
 
 .equip-grid {
   --exp-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -968,6 +929,42 @@ button { font-family: inherit; }
   }
 }
 
+/* ---- Equipment without photos yet ----
+   A compact text card in place of an empty photo panel. Adding a photo moves
+   an item up into the photo grid automatically (see EquipmentTabs.tsx). */
+.equip-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.equip-grid + .equip-compact { margin-top: 24px; }
+.equip-compact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--accent-500);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+}
+.equip-compact-card h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.equip-compact-card p { color: var(--ink-500); font-size: 0.95rem; margin: 0 0 14px; }
+.equip-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.equip-tags li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sand-100);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--ink-700);
+}
+.equip-compact-card .service-card-link { margin-top: auto; padding-top: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  .equip-compact { animation: equip-grid-in 0.5s ease both; }
+}
+
 .value-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1044,7 +1041,8 @@ button { font-family: inherit; }
 .photo-section-media::after { content: ''; position: absolute; inset: 0; background: rgba(46, 36, 30, 0.72); }
 .photo-section-inner { position: relative; z-index: 1; }
 .photo-section h2, .photo-section h3 { color: var(--white); }
-.photo-section .section-sub { color: var(--ink-300); }
+.photo-section .section-sub { color: rgba(255, 255, 255, 0.88); }
+.photo-section .eyebrow { color: var(--accent-400); }
 
 /* ---- Certifications strip ---- */
 .cert-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px; }
@@ -1136,7 +1134,9 @@ button { font-family: inherit; }
 .info-card h3 { font-size: 1.1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
 .info-card p { color: var(--ink-500); font-size: 0.94rem; margin: 0; }
 .info-card a:hover { color: var(--accent-600); }
-.ico-chip { width: 34px; height: 34px; border-radius: 8px; background: rgba(235, 130, 47, 0.14); color: var(--accent-600); display: inline-flex; align-items: center; justify-content: center; }
+.ico-chip { width: 34px; height: 34px; border-radius: 8px; background: rgba(235, 130, 47, 0.14); color: var(--accent-800); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.map-link { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--accent-800); }
+.map-link:hover { text-decoration: underline; }
 
 /* ---- Careers position pills ---- */
 .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
@@ -1158,10 +1158,9 @@ button { font-family: inherit; }
 .footer-contact { display: grid; gap: 8px; }
 .footer-contact-item { display: flex; gap: 12px; align-items: flex-start; font-size: 0.9rem; line-height: 1.45; }
 .footer-contact-item strong { display: block; color: var(--stone-900); font-size: 0.85rem; margin-bottom: 2px; }
-/* The other rows lead with an emoji; this one uses the LinkedIn mark, sized
-   and nudged to sit on the same line as those. */
-.footer-contact-ico { display: flex; }
-.footer-contact-ico .brand-ico { width: 15px; height: 15px; margin-top: 2px; color: var(--ink-500); }
+.footer-contact-ico { display: flex; flex: none; color: var(--accent-800); }
+.footer-contact-ico .svg-ico,
+.footer-contact-ico .brand-ico { width: 17px; height: 17px; margin-top: 2px; }
 .footer-contact-item a:hover { color: var(--accent-600); }
 .footer-bottom { border-top: 1px solid var(--border); padding: 24px; }
 .footer-bottom-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
@@ -1202,6 +1201,7 @@ button { font-family: inherit; }
 @media (max-width: 900px) {
   .nav-inner { padding: 0 20px; }
   .nav-cta { gap: 6px; }
+  .nav-quote { padding: 9px 14px; font-size: 0.85rem; }
   .nav-links { display: none; }
   .nav-toggle { display: flex; }
   .about-split, .subservice, .grid-2 { grid-template-columns: 1fr; }
@@ -1214,6 +1214,17 @@ button { font-family: inherit; }
   .hero { flex-direction: column; justify-content: center; padding-top: calc(var(--header-h) + 24px); }
   .hero-inner { max-width: 100%; margin-left: 0; margin-right: 0; }
 
+  /* The open menu. The header normally clips its contents and centres the nav
+     with a transform; either one would hide or squash the full-screen menu.
+     Pinning --scroll-t to 0 (over the inline value set by useHeaderScroll)
+     keeps the header and links in their dark colours at any scroll position. */
+  .site-header.is-open { --scroll-t: 0 !important; overflow: visible; }
+  .site-header--home-hero.is-open::before { opacity: 1; }
+  .site-header.is-open .nav-primary { position: static; transform: none; }
+  .site-header.is-open .nav-toggle span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .site-header.is-open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .site-header.is-open .nav-toggle span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  .site-header.is-open .nav-link { font-size: 1.1rem; padding: 16px; }
   .site-header.is-open .nav-links {
     display: flex;
     flex-direction: column;
@@ -1222,6 +1233,7 @@ button { font-family: inherit; }
     left: 0;
     right: 0;
     height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
     background: var(--nav-dark);
     padding: 24px;
     overflow-y: auto;
@@ -1242,7 +1254,8 @@ button { font-family: inherit; }
   .section { padding: 64px 0; }
   .stat-grid { gap: 32px 16px; }
   .cta-banner { padding: 40px 28px; }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.8px; border-radius: var(--radius-md); }
   .footer-grid { grid-template-columns: 1fr; gap: 36px; }
-  .about-badge { position: static; margin-top: -40px; margin-left: 24px; display: inline-block; }
+  .about-badge { position: static; margin-top: -40px; margin-left: 24px; display: inline-block; border-radius: var(--radius-md); }
   .mini-gallery { grid-template-columns: repeat(2, 1fr); }
 }

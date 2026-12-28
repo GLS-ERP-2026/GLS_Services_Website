@@ -1,30 +1,34 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
+import { seo } from './scripts/seo-plugin';
 
 // GitHub Pages serves this repo at /GLS_Services_Website/, not the domain root,
 // so every asset/link needs that prefix. If a custom domain is ever attached
-// (serving from root), change this back to '/' and rebuild.
+// (serving from root), change BASE to '/' and ORIGIN to that domain, and rebuild.
 const BASE = '/GLS_Services_Website/';
+const ORIGIN = 'https://gls-erp-2026.github.io';
+
+const PAGES = {
+  home: 'index.html',
+  about: 'about.html',
+  services: 'services.html',
+  servicesCranes: 'services/cranes.html',
+  servicesDrillingMro: 'services/drilling-equipment-mro.html',
+  servicesJackingSkidding: 'services/jacking-skidding.html',
+  servicesUsedEquipment: 'services/used-equipment-supply.html',
+  careers: 'careers.html',
+  certifications: 'certifications.html',
+  contact: 'contact.html',
+  privacyPolicy: 'privacy-policy.html',
+};
 
 export default defineConfig({
   base: BASE,
-  plugins: [react()],
+  plugins: [react(), seo({ siteUrl: ORIGIN + BASE, pages: Object.values(PAGES) })],
   build: {
     rollupOptions: {
-      input: {
-        home: resolve(__dirname, 'index.html'),
-        about: resolve(__dirname, 'about.html'),
-        services: resolve(__dirname, 'services.html'),
-        servicesCranes: resolve(__dirname, 'services/cranes.html'),
-        servicesDrillingMro: resolve(__dirname, 'services/drilling-equipment-mro.html'),
-        servicesJackingSkidding: resolve(__dirname, 'services/jacking-skidding.html'),
-        servicesUsedEquipment: resolve(__dirname, 'services/used-equipment-supply.html'),
-        careers: resolve(__dirname, 'careers.html'),
-        certifications: resolve(__dirname, 'certifications.html'),
-        contact: resolve(__dirname, 'contact.html'),
-        privacyPolicy: resolve(__dirname, 'privacy-policy.html'),
-      },
+      input: Object.fromEntries(Object.entries(PAGES).map(([name, file]) => [name, resolve(__dirname, file)])),
     },
   },
 });

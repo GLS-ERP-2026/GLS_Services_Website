@@ -52,10 +52,11 @@ Real GLS photos (logo, equipment, rig backgrounds) live in `content-source/photo
 
 **Services page equipment cards** (Mechanical / Electrical / Offshore tabs) work differently. Their photos are resized automatically, with no manual step. Drop full-quality originals into `content-source/equipment/<tab>/<equipment>/`, and the build (`npm run build`, or `npm run photos` on its own) writes the web-sized copies to `web/public/assets/images/equipment/`. See [`content-source/equipment/README.md`](content-source/equipment/README.md). The card text (names, scopes, descriptions) lives in `web/src/data/equipment.ts`.
 
-A handful of slots still use the original **SVG placeholders** (gradient + icon + caption naming the file it stands in for), because no matching photo was provided yet:
-- `web/public/assets/images/services/service-jacking-skidding.svg` — Skidding System subservice (no dedicated skidding photo yet; Jacking System already uses a real photo)
-- `web/public/assets/images/services/service-cranes.svg` — Cranes "Repair & Overhaul" subservice (Cranes "Inspection" already uses a real photo)
-- `web/public/assets/images/about/about-team.svg` — homepage/About page team split-image
+Two service images are general rig photos standing in for real job photos, so replace them when GLS has its own:
+- `web/public/assets/images/services/skidding.jpg` — Skidding System
+- `web/public/assets/images/services/crane-repair.jpg` — Cranes "Repair & Overhaul"
+
+Equipment with no photo shows as a compact text card on the Services page, and moves into the photo grid once a photo is added.
 
 A few uploaded photos aren't used anywhere yet and are sitting in `content-source/photos/` in reserve: `BOP.jpeg`, `Deadline Anchor.jpg`, `DLA2.png`, plus several extra oil-rig/background shots not assigned to a page (there were more good rig photos than page slots).
 
@@ -64,3 +65,11 @@ A few uploaded photos aren't used anywhere yet and are sitting in `content-sourc
 - **Forms aren't connected yet.** The Contact and Careers forms are fully built (including CV upload on Careers) but only validate on the front end — submitting shows an inline message pointing people to email/phone instead of actually sending anything. When ready, wire them to a service like Formspree, or a small backend, via `web/src/hooks/useFormStub.ts`.
 - **Privacy Policy is a generic draft** (`web/src/pages/privacy-policy/PrivacyPolicy.tsx`) — not reviewed by legal, and not copied from the original site. Replace before launch.
 - **GitHub Pages isn't enabled yet** — the repo is connected and pushed, but Pages needs to be turned on in the repo's Settings → Pages (source: `main` branch, `/` root) to actually get a live URL.
+
+## Forms
+
+The Contact and Careers forms open the visitor's own email app with their answers filled in (`web/src/hooks/useMailForm.ts`), because a static site can't send email. To have forms send directly, connect a form service there.
+
+## Search metadata and moving to glsserv.com
+
+`web/scripts/seo-plugin.ts` adds the canonical link, link-preview tags, company data, `sitemap.xml` and `robots.txt` during the build. When the site moves to its own domain, change `BASE` and `ORIGIN` in `web/vite.config.ts` and rebuild.

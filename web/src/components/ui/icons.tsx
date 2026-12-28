@@ -102,6 +102,32 @@ export function GearIcon() {
   );
 }
 
+export function PinIcon() {
+  return (
+    <svg className="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21.5c4.5-4.6 7-8.2 7-11.5a7 7 0 1 0-14 0c0 3.3 2.5 6.900 7 11.500z" />
+      <circle cx="12" cy="10" r="2.600" />
+    </svg>
+  );
+}
+
+export function MailIcon() {
+  return (
+    <svg className="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.500 7 8.500 6 8.500-6" />
+    </svg>
+  );
+}
+
+export function PhoneIcon() {
+  return (
+    <svg className="svg-ico" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 16.500v3a1.500 1.500 0 0 1-1.700 1.500A17 17 0 0 1 3 4.700 1.500 1.500 0 0 1 4.500 3h3A1.500 1.500 0 0 1 9 4.300c.1 1 .4 2 .7 2.900a1.500 1.500 0 0 1-.3 1.600L8.200 10a13 13 0 0 0 5.800 5.800l1.200-1.200a1.500 1.500 0 0 1 1.600-.3c.9.300 1.900.600 2.900.700a1.500 1.500 0 0 1 1.300 1.500z" />
+    </svg>
+  );
+}
+
 /** Brand mark, so it is filled rather than stroked like the `.svg-ico` set
  * above — it is not part of iconMap for that reason. */
 export function LinkedInIcon() {

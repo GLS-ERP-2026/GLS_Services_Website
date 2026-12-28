@@ -44,7 +44,7 @@ export function JackingSkidding() {
 
           <Reveal className="subservice">
             <div className="subservice-media">
-              <img src={asset('/assets/images/services/service-jacking-skidding.svg')} alt="Skidding system service" />
+              <img src={asset('/assets/images/services/skidding.jpg')} alt="Jack-up drilling rig in port" />
             </div>
             <div className="subservice-copy">
               <span className="eyebrow">Skidding System</span>

@@ -3,18 +3,22 @@ import { PageBanner } from '../../components/layout/PageBanner';
 import { Reveal } from '../../components/ui/Reveal';
 import { InfoCard } from '../../components/ui/InfoCard';
 import { Button } from '../../components/ui/Button';
-import { useFormStub } from '../../hooks/useFormStub';
+import { MailIcon } from '../../components/ui/icons';
+import { useMailForm } from '../../hooks/useMailForm';
 import { contactInfo } from '../../data/contact';
 
 export function Careers() {
-  const { message, handleSubmit } = useFormStub();
+  const { message, handleSubmit } = useMailForm(
+    (data) => `Job application (${String(data.get('name')).trim()})`,
+    '** Please attach your CV (PDF or Word) before sending. **',
+  );
 
   return (
     <Layout>
       <PageBanner
         image="/assets/images/hero/banner-careers.jpg"
         title="Careers at GLS Services"
-        description="Thank you for your interest in career opportunities at GLS Services. Fill in the form below and we will get back to you soon."
+        description="Work with experienced drilling equipment specialists, in our Sharjah workshop and on rigs worldwide."
       />
 
       <section className="section">
@@ -33,13 +37,13 @@ export function Careers() {
               <span className="pill">Senior Level (8&ndash;15 yrs)</span>
               <span className="pill">Supervisor</span>
             </p>
-            <InfoCard icon="✉️" title="Questions about a role?">
+            <InfoCard icon={<MailIcon />} title="Questions about a role?">
               Email us at <a href={`mailto:${contactInfo.emails[0]}`}>{contactInfo.emails[0]}</a> or call{' '}
               <a href={contactInfo.phoneHref}>{contactInfo.phone}</a>.
             </InfoCard>
             <p className="form-note">
-              There are currently no individually posted openings &mdash; this form routes general applications to
-              our team for review against current and upcoming positions.
+              We have no individual openings posted at the moment. General applications are welcome and are reviewed
+              against current and upcoming positions.
             </p>
           </Reveal>
 
@@ -50,23 +54,23 @@ export function Careers() {
                   <label htmlFor="c-name">
                     Full Name <span className="req">*</span>
                   </label>
-                  <input type="text" id="c-name" name="name" required />
+                  <input type="text" id="c-name" name="name" data-label="Name" autoComplete="name" required />
                 </div>
                 <div className="form-group">
                   <label htmlFor="c-email">
                     Email <span className="req">*</span>
                   </label>
-                  <input type="email" id="c-email" name="email" required />
+                  <input type="email" id="c-email" name="email" data-label="Email" autoComplete="email" required />
                 </div>
                 <div className="form-group">
                   <label htmlFor="c-phone">Phone</label>
-                  <input type="tel" id="c-phone" name="phone" />
+                  <input type="tel" id="c-phone" name="phone" data-label="Phone" autoComplete="tel" />
                 </div>
                 <div className="form-group">
                   <label htmlFor="c-position">
                     Position Type <span className="req">*</span>
                   </label>
-                  <select id="c-position" name="position" required defaultValue="">
+                  <select id="c-position" name="position" data-label="Position type" required defaultValue="">
                     <option value="" disabled>
                       Select position type
                     </option>
@@ -77,24 +81,20 @@ export function Careers() {
                   </select>
                 </div>
                 <div className="form-group full">
-                  <label htmlFor="c-cv">
-                    Attach Your CV <span className="req">*</span>
-                  </label>
-                  <input className="file-input" type="file" id="c-cv" name="cv" accept=".pdf,.doc,.docx" required />
-                </div>
-                <div className="form-group full">
                   <label htmlFor="c-message">Message</label>
                   <textarea
                     id="c-message"
                     name="message"
+                    data-label="Message"
+                    maxLength={1000}
                     placeholder="Tell us a little about yourself and the role you're interested in"
                   />
                 </div>
               </div>
               <Button type="submit" block>
-                Submit Application
+                Continue in Email
               </Button>
-              <p className="form-note">Submissions aren't wired to an email service yet &mdash; see note below.</p>
+              <p className="form-note">This opens your email app with your details filled in. Attach your CV there, then press Send.</p>
               <div className={`form-status${message ? ' is-visible' : ''}`} role="status">
                 {message}
               </div>

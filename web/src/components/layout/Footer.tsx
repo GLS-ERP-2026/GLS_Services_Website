@@ -1,6 +1,6 @@
 import { footerQuickLinks, servicesNav } from '../../data/nav';
 import { contactInfo } from '../../data/contact';
-import { LinkedInIcon } from '../ui/icons';
+import { FactoryIcon, LinkedInIcon, MailIcon, PhoneIcon, PinIcon } from '../ui/icons';
 import { asset } from '../../lib/paths';
 
 export function Footer() {
@@ -13,8 +13,8 @@ export function Footer() {
               <img src={asset('/assets/images/logo/gls-logo-full.png')} alt="GLS Services" />
             </a>
             <p>
-              An ISO 9001:2015, ISO 14001:2015 &amp; ISO 45001:2018 certified provider of end-to-end drilling equipment MRO solutions for oil &amp;
-              gas drilling contractors across 17+ countries.
+              An ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 and API Q2 certified provider of drilling equipment inspection, repair and
+              overhaul for oil &amp; gas drilling contractors across 17+ countries.
             </p>
           </div>
           <div>
@@ -41,14 +41,18 @@ export function Footer() {
             <div className="footer-heading">Contact</div>
             <div className="footer-contact">
               <div className="footer-contact-item">
-                <span>📍</span>
+                <span className="footer-contact-ico">
+                  <PinIcon />
+                </span>
                 <span>
                   <strong>Head Office</strong>
                   {contactInfo.headOffice.short}
                 </span>
               </div>
               <div className="footer-contact-item">
-                <span>🏭</span>
+                <span className="footer-contact-ico">
+                  <FactoryIcon />
+                </span>
                 <span>
                   <strong>Workshop</strong>
                   {contactInfo.workshop.short}
@@ -66,14 +70,18 @@ export function Footer() {
                 </span>
               </div>
               <div className="footer-contact-item">
-                <span>✉️</span>
+                <span className="footer-contact-ico">
+                  <MailIcon />
+                </span>
                 <span>
                   <strong>Email</strong>
                   <a href={`mailto:${contactInfo.emails[0]}`}>{contactInfo.emails[0]}</a>
                 </span>
               </div>
               <div className="footer-contact-item">
-                <span>📞</span>
+                <span className="footer-contact-ico">
+                  <PhoneIcon />
+                </span>
                 <span>
                   <strong>Phone</strong>
                   <a href={contactInfo.phoneHref}>{contactInfo.phone}</a>

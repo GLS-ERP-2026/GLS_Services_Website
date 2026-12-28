@@ -64,6 +64,5 @@ export const certificationBadges: CertificationBadge[] = [
 ];
 
 export const additionalAccreditation = [
-  { name: 'ANAB Certified', badge: '/assets/images/certifications/badge-anab.svg' },
   { name: 'CT Certified', badge: '/assets/images/certifications/ct-certified.png' },
 ];

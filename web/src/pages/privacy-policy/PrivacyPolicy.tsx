@@ -9,23 +9,11 @@ export function PrivacyPolicy() {
       <PageBanner
         image="/assets/images/hero/banner-privacy.jpg"
         title="Privacy Policy"
-        description="Last updated: 14 August 2026"
+        description="Last updated: 28 December 2026"
       />
 
       <section className="section">
         <div className="container" style={{ maxWidth: 860 }}>
-          <Reveal
-            className="info-card"
-            style={{ borderColor: 'var(--accent-500)', background: 'rgba(224, 164, 88, 0.08)' }}
-          >
-            <h3>⚠️ Placeholder Content</h3>
-            <p>
-              This is a generic draft privacy policy included so the page isn't empty. It has{' '}
-              <strong>not been reviewed by legal counsel</strong> and should be replaced with GLS Services' actual
-              policy (or the original site's wording) before this site goes live.
-            </p>
-          </Reveal>
-
           <Reveal>
             <h2>1. Introduction</h2>
             <p>
@@ -36,9 +24,9 @@ export function PrivacyPolicy() {
 
             <h2>2. Information We Collect</h2>
             <p>
-              We may collect information you voluntarily provide through our Contact and Careers forms, including
-              your name, email address, phone number, message content, and &mdash; for career applications &mdash;
-              your CV/resume and related documents.
+              We collect the information you choose to send us by email, including through our Contact and Careers
+              forms: your name, email address, phone number, company, message and, for job applications, your CV and
+              related documents.
             </p>
 
             <h2>3. How We Use Your Information</h2>
@@ -49,16 +37,17 @@ export function PrivacyPolicy() {
 
             <h2>4. Form Submissions</h2>
             <p>
-              At present, the Contact and Careers forms on this site are not yet connected to an email delivery or
-              storage service. Please contact us directly at{' '}
+              The Contact and Careers forms open a message in your own email app. Nothing you type is sent to us or
+              stored by this website until you send that email. You can also contact us directly at{' '}
               <a href={`mailto:${contactInfo.emails[0]}`}>{contactInfo.emails[0]}</a> or{' '}
-              <a href={contactInfo.phoneHref}>{contactInfo.phone}</a> until this is enabled.
+              <a href={contactInfo.phoneHref}>{contactInfo.phone}</a>.
             </p>
 
             <h2>5. Cookies</h2>
             <p>
               This website does not currently use tracking or analytics cookies. If that changes in the future, this
-              policy will be updated to describe what is collected and how to opt out.
+              policy will be updated to describe what is collected and how to opt out. Our hosting provider (GitHub
+              Pages) and Google Fonts, which supplies the site's typeface, receive your IP address when pages load.
             </p>
 
             <h2>6. Data Security</h2>

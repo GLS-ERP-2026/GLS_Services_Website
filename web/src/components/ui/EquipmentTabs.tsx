@@ -78,8 +78,11 @@ export function EquipmentTabs() {
   }
 
   const items = equipment.filter((item) => item.category === active);
+  // Items with no photo yet follow as compact text cards, not empty panels.
+  const withPhotos = items.filter((item) => item.photos.length > 0);
+  const withoutPhotos = items.filter((item) => item.photos.length === 0);
   const rows: EquipmentWithPhotos[][] = [];
-  for (let i = 0; i < items.length; i += PER_ROW) rows.push(items.slice(i, i + PER_ROW));
+  for (let i = 0; i < withPhotos.length; i += PER_ROW) rows.push(withPhotos.slice(i, i + PER_ROW));
 
   return (
     <div className="equip-tabs">
@@ -110,16 +113,50 @@ export function EquipmentTabs() {
           slideshows start fresh, and the entrance animation replays. */}
       <div
         key={active}
-        className="equip-grid"
         role="tabpanel"
         id={`equip-panel-${active}`}
         aria-labelledby={`equip-tab-${active}`}
       >
-        {rows.map((row, r) => (
-          <EquipmentRow key={row[0].slug} items={row} firstIndex={r * PER_ROW} />
-        ))}
+        {rows.length > 0 && (
+          <div className="equip-grid">
+            {rows.map((row, r) => (
+              <EquipmentRow key={row[0].slug} items={row} firstIndex={r * PER_ROW} />
+            ))}
+          </div>
+        )}
+        {withoutPhotos.length > 0 && (
+          <div className="equip-compact">
+            {withoutPhotos.map((item) => (
+              <CompactCard key={item.slug} item={item} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
+  );
+}
+
+/** Opens the contact form with this item already filled in. */
+function enquiryHref(item: EquipmentWithPhotos) {
+  return asset(`/contact.html?equipment=${encodeURIComponent(item.name)}`);
+}
+
+function CompactCard({ item }: { item: EquipmentWithPhotos }) {
+  return (
+    <article className="equip-compact-card">
+      <h3>{item.name}</h3>
+      {item.description && <p>{item.description}</p>}
+      {item.scopes.length > 0 && (
+        <ul className="equip-tags">
+          {item.scopes.map((scope) => (
+            <li key={scope}>{scope}</li>
+          ))}
+        </ul>
+      )}
+      <a href={enquiryHref(item)} className="service-card-link" aria-label={`Enquire about ${item.name}`}>
+        Enquire Now <span className="arrow">&rarr;</span>
+      </a>
+    </article>
   );
 }
 
@@ -190,7 +227,7 @@ function EquipmentRow({ items, firstIndex }: { items: EquipmentWithPhotos[]; fir
           </ul>
         );
         const enquire = (focusable: boolean) => (
-          <a href={asset('/contact.html')} className="service-card-link" tabIndex={focusable ? 0 : -1}>
+          <a href={enquiryHref(item)} className="service-card-link" tabIndex={focusable ? 0 : -1}>
             Enquire Now <span className="arrow">&rarr;</span>
           </a>
         );
@@ -200,8 +237,7 @@ function EquipmentRow({ items, firstIndex }: { items: EquipmentWithPhotos[]; fir
             key={item.slug}
             className={`equip-card${isActive ? ' is-active' : ''}`}
             // Opens on real pointer movement, not mouseenter: content scrolling
-            // under a still cursor (after "View Equipment & Scope" scrolls the
-            // page, or while the wheel scrolls past the grid) fires mouseenter
+            // under a still cursor (while the wheel scrolls past the grid) fires mouseenter
             // and zero-movement mouse events too, and that alone must not open
             // a card.
             onMouseMove={(e) => (e.movementX !== 0 || e.movementY !== 0) && hoverCard(i)}
@@ -230,7 +266,7 @@ function EquipmentRow({ items, firstIndex }: { items: EquipmentWithPhotos[]; fir
               {hasScopes && scopeList}
               <div className="equip-more" aria-hidden={!isActive}>
                 <div className="equip-clip">
-                  <p>{item.description}</p>
+                  {item.description && <p>{item.description}</p>}
                   {enquire(isActive && !isSideBySide())}
                 </div>
               </div>
@@ -244,7 +280,7 @@ function EquipmentRow({ items, firstIndex }: { items: EquipmentWithPhotos[]; fir
                 <h3>{item.name}</h3>
                 {hasScopes && scopeList}
               </div>
-              <p>{item.description}</p>
+              {item.description && <p>{item.description}</p>}
               {enquire(isActive && isSideBySide())}
             </div>
           </article>

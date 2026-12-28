@@ -6,7 +6,7 @@ export function InfoCard({
   children,
   style,
 }: {
-  icon: string;
+  icon: ReactNode;
   title: string;
   children: ReactNode;
   style?: React.CSSProperties;

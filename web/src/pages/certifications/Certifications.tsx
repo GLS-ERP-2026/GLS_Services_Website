@@ -21,7 +21,8 @@ export function Certifications() {
             <span className="eyebrow">Quality, Environment &amp; Safety</span>
             <h2 className="section-title">Our Certifications</h2>
             <p className="section-sub">
-              Four certified management systems govern how work is planned, carried out and recorded.
+              Four certified management systems govern how work is planned, carried out and recorded. Our ISO certificates are
+              issued by ABS Quality Evaluations, an ANAB-accredited certification body.
             </p>
           </Reveal>
 
@@ -41,9 +42,9 @@ export function Certifications() {
       <section className="section section-alt">
         <div className="container">
           <Reveal className="section-head center">
-            <span className="eyebrow">Additional Accreditation</span>
+            <span className="eyebrow">Additional Certification</span>
             <h2 className="section-title">Independently Verified</h2>
-            <p className="section-sub">Alongside our certifications, GLS Services holds the following accreditations.</p>
+            <p className="section-sub">Alongside our management system certifications, GLS Services also holds the following.</p>
           </Reveal>
           <Reveal className="cert-strip">
             {additionalAccreditation.map((item) => (

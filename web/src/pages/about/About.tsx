@@ -22,7 +22,7 @@ export function About() {
             <span className="eyebrow">Company Overview</span>
             <h2 className="section-title">Built Around Reliability. Driven by Service.</h2>
             <p>
-              GLS Services is an ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 certified organization serving the
+              GLS Services is an ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 and API Q2 certified organization serving the
               oil and gas drilling sector. The company was established to provide comprehensive maintenance and
               equipment management solutions for drilling contractors across multiple regions.
             </p>
@@ -38,7 +38,7 @@ export function About() {
             </p>
           </Reveal>
           <Reveal className="about-media">
-            <img src={asset('/assets/images/about/about-team.svg')} alt="GLS Services team on site" />
+            <img src={asset('/assets/images/services/capability-workshop.jpg')} alt="GLS Services workshop in Hamriyah Free Zone, Sharjah" />
             <div className="about-badge">
               <strong>17+</strong>
               <span>Countries of Operation</span>
@@ -72,7 +72,7 @@ export function About() {
         <div className="container">
           <Reveal className="section-head center">
             <span className="eyebrow">Global Footprint</span>
-            <p className="section-sub">Drilling equipment MRO support delivered across 17+ countries.</p>
+            <p className="section-sub">Drilling equipment support delivered across 17+ countries.</p>
           </Reveal>
         </div>
         {/* The map sits outside the content column so it can use the full width. */}
@@ -94,7 +94,7 @@ export function About() {
 
       <section className="section photo-section">
         <div className="photo-section-media">
-          <img src={asset('/assets/images/about/vision-goal.jpg')} alt="" role="presentation" />
+          <img src={asset('/assets/images/about/vision.jpg')} alt="" role="presentation" />
         </div>
         <Reveal className="container photo-section-inner text-center" style={{ maxWidth: 780, margin: '0 auto' }}>
           <span className="eyebrow">Our Vision</span>
@@ -130,7 +130,7 @@ export function About() {
           <Reveal className="cta-banner">
             <div>
               <h2>Certified Across Quality, Environment &amp; Safety</h2>
-              <p>ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, plus ANAB and CT accreditation.</p>
+              <p>ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 and API Q2 2nd Edition.</p>
             </div>
             <a href={asset('/certifications.html')} className="btn btn-primary">
               View Certifications
